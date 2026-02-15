@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinero | MineFoxx</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    background:#1e2f36;
+    padding:15px;
+}
+
+nav button{
+    background:#22c1dc;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+nav button:hover{
+    background:#1aa3bb;
+}
+
+/* CATALOGO */
+.catalogo{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    margin-top:30px;
+}
+
+.card{
+    background:#1e2f36;
+    width:220px;
+    padding:20px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    background:#243b44;
+}
+
+/* DETALLE */
+.detalle{
+    margin-top:60px;
+    text-align:center;
+    display:none;
+}
+
+.detalle img{
+    width:200px;
+    margin-bottom:20px;
+}
+
+.detalle button{
+    background:#22c1dc;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html"><button>Rangos</button></a>
+    <a href="proteccion.html"><button>Protección</button></a>
+    <a href="crates.html"><button>Crates</button></a>
+    <a href="dinero.html"><button>Dinero</button></a>
+</nav>
+
+<section class="catalogo">
+    <h2>Dinero del Servidor</h2>
+
+    <div class="cards">
+
+        <div class="card" onclick="mostrarDetalle('50k')">
+            <h3>50k Coins</h3>
+            <p>$3</p>
+        </div>
+
+        <div class="card" onclick="mostrarDetalle('150k')">
+            <h3>150k Coins</h3>
+            <p>$7</p>
+        </div>
+
+        <div class="card" onclick="mostrarDetalle('500k')">
+            <h3>500k Coins</h3>
+            <p>$20</p>
+        </div>
+
+    </div>
+
+    <!-- DETALLE -->
+    <div class="detalle" id="detalle">
+        <img id="imagen" src="">
+        <h3 id="titulo"></h3>
+        <p id="descripcion"></p>
+        <br>
+        <button>Comprar</button>
+    </div>
+
+</section>
+
+<script>
+function mostrarDetalle(tipo){
+
+    const detalle = document.getElementById("detalle");
+    const imagen = document.getElementById("imagen");
+    const titulo = document.getElementById("titulo");
+    const descripcion = document.getElementById("descripcion");
+
+    if(tipo === "50k"){
+        imagen.src = "https://i.imgur.com/7QFQZ8K.png";
+        titulo.innerText = "50k Coins";
+        descripcion.innerText = "Recibe 50,000 coins dentro del servidor para mejorar tu progreso.";
+    }
+
+    if(tipo === "150k"){
+        imagen.src = "https://i.imgur.com/7QFQZ8K.png";
+        titulo.innerText = "150k Coins";
+        descripcion.innerText = "Obtén 150,000 coins para comprar mejoras y ventajas.";
+    }
+
+    if(tipo === "500k"){
+        imagen.src = "https://i.imgur.com/7QFQZ8K.png";
+        titulo.innerText = "500k Coins";
+        descripcion.innerText = "La mejor opción: medio millón de coins para dominar el servidor.";
+    }
+
+    detalle.style.display = "block";
+
+    detalle.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>

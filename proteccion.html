@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MineFoxx | Protección</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    width: 100%;
+    padding: 30px 0;
+    text-align: center;
+    background: linear-gradient(90deg, #ff9900, #ff3300);
+}
+
+.ip-box {
+    margin-top: 15px;
+}
+
+.ip-box span {
+    background: rgba(0,0,0,0.6);
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+.ip-box button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #00ffd5;
+    cursor: pointer;
+}
+
+/* NAV */
+nav {
+    margin: 20px;
+}
+
+nav button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background: #00c3ff;
+    cursor: pointer;
+}
+
+/* CATALOGO */
+.catalogo {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 20px;
+    width: 220px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card span {
+    display: block;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.card button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #00ffcc;
+    cursor: pointer;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+
+.modal-contenido {
+    background: #1e1e1e;
+    margin: 10% auto;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.cerrar {
+    float: right;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.imagen-proteccion {
+    width: 200px;
+    margin: 15px 0;
+}
+
+footer {
+    margin-top: auto;
+    padding: 15px;
+    width: 100%;
+    text-align: center;
+    background: rgba(0,0,0,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🦊 MineFoxx - Protección</h1>
+<div class="ip-box">
+<span id="ip">play.minefoxx.net</span>
+<button onclick="copiarIP()">Copiar IP</button>
+</div>
+</header>
+
+<nav>
+<a href="index.html"><button>Rangos</button></a>
+<a href="proteccion.html"><button>Protección</button></a>
+<a href="crates.html"><button>Crates</button></a>
+<a href="dinero.html"><button>Dinero</button></a>
+</nav>
+
+<section class="catalogo">
+
+<div class="card">
+<h3 onclick="mostrarInfo('160')" style="cursor:pointer;">Piedra Protección 160</h3>
+<span>$160</span>
+<button onclick="irCompra('160')">Comprar</button>
+</div>
+
+<div class="card">
+<h3 onclick="mostrarInfo('200')" style="cursor:pointer;">Piedra Protección 200</h3>
+<span>$200</span>
+<button onclick="irCompra('200')">Comprar</button>
+</div>
+
+</section>
+
+<!-- MODAL -->
+<div id="modalProteccion" class="modal">
+<div class="modal-contenido">
+<span class="cerrar" onclick="cerrarModal()">&times;</span>
+<h2 id="tituloProteccion"></h2>
+<img id="imagenProteccion" class="imagen-proteccion">
+<div id="infoProteccion"></div>
+</div>
+</div>
+
+<footer>© 2026 MineFoxx</footer>
+
+<script>
+function copiarIP() {
+    let ip = document.getElementById("ip").innerText;
+    navigator.clipboard.writeText(ip);
+}
+
+function irCompra(producto) {
+    let urls = {
+        "160": "https://www.tusitio.com/pago/160",
+        "200": "https://www.tusitio.com/pago/200"
+    };
+
+    if(urls[producto]) {
+        window.open(urls[producto], "_blank");
+    } else {
+        alert("Producto no disponible.");
+    }
+}
+
+function mostrarInfo(tipo) {
+    const titulo = document.getElementById("tituloProteccion");
+    const info = document.getElementById("infoProteccion");
+    const imagen = document.getElementById("imagenProteccion");
+    const modal = document.getElementById("modalProteccion");
+
+    if (tipo === "160") {
+        titulo.innerText = "Piedra Protección 160";
+        imagen.src = "https://i.imgur.com/YOURIMAGE160.png";
+        info.innerHTML = `
+            <p>Protección de 160x160 bloques.</p>
+            <p>Ideal para bases medianas.</p>
+            <p>Incluye protección anti-grief.</p>
+        `;
+    }
+
+    if (tipo === "200") {
+        titulo.innerText = "Piedra Protección 200";
+        imagen.src = "https://i.imgur.com/YOURIMAGE200.png";
+        info.innerHTML = `
+            <p>Protección de 200x200 bloques.</p>
+            <p>Máxima seguridad del servidor.</p>
+            <p>Protección completa anti-raids.</p>
+        `;
+    }
+
+    modal.style.display = "block";
+}
+
+function cerrarModal() {
+    document.getElementById("modalProteccion").style.display = "none";
+}
+</script>
+
+</body>
+</html>

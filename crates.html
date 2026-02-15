@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crates | MineFoxx</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    background:#1e2f36;
+    padding:15px;
+}
+
+nav button{
+    background:#22c1dc;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+nav button:hover{
+    background:#1aa3bb;
+}
+
+/* CATALOGO */
+.catalogo{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    margin-top:30px;
+}
+
+.card{
+    background:#1e2f36;
+    width:220px;
+    padding:20px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    background:#243b44;
+}
+
+/* DETALLE */
+.detalle{
+    margin-top:60px;
+    text-align:center;
+    display:none;
+}
+
+.detalle img{
+    width:200px;
+    margin-bottom:20px;
+}
+
+.detalle button{
+    background:#22c1dc;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html"><button>Rangos</button></a>
+    <a href="proteccion.html"><button>Protección</button></a>
+    <a href="crates.html"><button>Crates</button></a>
+    <a href="dinero.html"><button>Dinero</button></a>
+</nav>
+
+<section class="catalogo">
+    <h2>Llaves Disponibles</h2>
+
+    <div class="cards">
+
+        <div class="card" onclick="mostrarDetalle('comun')">
+            <h3>Llave Común</h3>
+            <p>$2</p>
+        </div>
+
+        <div class="card" onclick="mostrarDetalle('epica')">
+            <h3>Llave Épica</h3>
+            <p>$6</p>
+        </div>
+
+        <div class="card" onclick="mostrarDetalle('rara')">
+            <h3>Llave Rara</h3>
+            <p>$10</p>
+        </div>
+
+        <div class="card" onclick="mostrarDetalle('dinero')">
+            <h3>Llave Dinero YC</h3>
+            <p>$15</p>
+        </div>
+
+    </div>
+
+    <!-- DETALLE -->
+    <div class="detalle" id="detalle">
+        <img id="imagen" src="">
+        <h3 id="titulo"></h3>
+        <p id="descripcion"></p>
+        <br>
+        <button>Comprar</button>
+    </div>
+
+</section>
+
+<script>
+function mostrarDetalle(tipo){
+
+    const detalle = document.getElementById("detalle");
+    const imagen = document.getElementById("imagen");
+    const titulo = document.getElementById("titulo");
+    const descripcion = document.getElementById("descripcion");
+
+    if(tipo === "comun"){
+        imagen.src = "https://i.imgur.com/8Q2QwQp.png";
+        titulo.innerText = "Llave Común";
+        descripcion.innerText = "Obtén recompensas básicas como dinero y objetos simples.";
+    }
+
+    if(tipo === "epica"){
+        imagen.src = "https://i.imgur.com/4AiXzf8.png";
+        titulo.innerText = "Llave Épica";
+        descripcion.innerText = "Recompensas especiales, mejores kits y objetos raros.";
+    }
+
+    if(tipo === "rara"){
+        imagen.src = "https://i.imgur.com/WP7s3sD.png";
+        titulo.innerText = "Llave Rara";
+        descripcion.innerText = "Objetos avanzados, dinero extra y premios exclusivos.";
+    }
+
+    if(tipo === "dinero"){
+        imagen.src = "https://i.imgur.com/fHyEMsl.png";
+        titulo.innerText = "Llave Dinero YC";
+        descripcion.innerText = "Grandes cantidades de dinero YC para el servidor.";
+    }
+
+    detalle.style.display = "block";
+
+    detalle.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>

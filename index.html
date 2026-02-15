@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda | MineFoxx</title>
+
+<style>
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+}
+
+/* HEADER */
+header{
+    width:100%;
+    padding:40px 0;
+    text-align:center;
+    background:linear-gradient(90deg,#ff9900,#ff3300);
+    box-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+.titulo-animado{
+    font-size:3rem;
+    text-shadow:2px 2px #000;
+}
+
+.subtitulo-animado{
+    margin-top:5px;
+    color:#fffacd;
+}
+
+/* IP */
+.ip-box{
+    margin-top:20px;
+}
+
+.ip-box span{
+    background:rgba(0,0,0,0.6);
+    padding:10px 20px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.ip-box button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#00ffd5;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* NAV MENU AZUL */
+.menu-principal{
+    margin:25px 0;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.menu-principal a{
+    background:#19b5d8;
+    padding:12px 25px;
+    border-radius:15px;
+    text-decoration:none;
+    color:black;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.menu-principal a:hover{
+    background:#00e0ff;
+    transform:scale(1.05);
+}
+
+/* CATALOGO */
+.catalogo{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:20px;
+    width:220px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,255,255,0.3);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(0,255,255,0.6);
+}
+
+.card span{
+    display:block;
+    margin:15px 0;
+    font-weight:bold;
+}
+
+.card button{
+    padding:10px 20px;
+    border:none;
+    border-radius:12px;
+    background:#00ffcc;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.vip{border:2px solid gold;}
+.vipplus{border:2px solid cyan;}
+.mvip{border:2px solid purple;}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+}
+
+.modal-contenido{
+    background:#1e1e1e;
+    margin:8% auto;
+    padding:20px;
+    width:90%;
+    max-width:500px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.cerrar{
+    float:right;
+    font-size:25px;
+    cursor:pointer;
+}
+
+.imagen-rango{
+    width:200px;
+    margin:15px 0;
+}
+
+footer{
+    margin-top:auto;
+    padding:20px;
+    width:100%;
+    text-align:center;
+    background:rgba(0,0,0,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1 class="titulo-animado">🦊 MineFoxx</h1>
+<p class="subtitulo-animado">Tienda Oficial del Servidor</p>
+
+<div class="ip-box">
+<span id="ip">play.minefoxx.net</span>
+<button onclick="copiarIP()">Copiar IP</button>
+<p id="mensaje"></p>
+</div>
+</header>
+
+<!-- MENU AZUL -->
+<nav class="menu-principal">
+<a href="index.html">Rangos</a>
+<a href="proteccion.html">Protección</a>
+<a href="crates.html">Crates</a>
+<a href="dinero.html">Dinero</a>
+</nav>
+
+<section class="catalogo">
+
+<div class="card vip">
+<h3 onclick="mostrarInfo('VIP')" style="cursor:pointer;">VIP</h3>
+<p>Beneficios exclusivos básicos</p>
+<span>$5 USD</span>
+<button onclick="irCompra('VIP')">Comprar</button>
+</div>
+
+<div class="card vipplus">
+<h3 onclick="mostrarInfo('VIP++')" style="cursor:pointer;">VIP++</h3>
+<p>Más kits y ventajas especiales</p>
+<span>$10 USD</span>
+<button onclick="irCompra('VIP++')">Comprar</button>
+</div>
+
+<div class="card mvip">
+<h3 onclick="mostrarInfo('MVIP++')" style="cursor:pointer;">MVIP++</h3>
+<p>Rango más poderoso del servidor</p>
+<span>$20 USD</span>
+<button onclick="irCompra('MVIP++')">Comprar</button>
+</div>
+
+</section>
+
+<!-- MODAL -->
+<div id="modalRango" class="modal">
+<div class="modal-contenido">
+<span class="cerrar" onclick="cerrarModal()">&times;</span>
+<h2 id="tituloRango"></h2>
+<img id="imagenRango" class="imagen-rango">
+<div id="infoRango"></div>
+</div>
+</div>
+
+<footer>
+© 2026 MineFoxx - No afiliado a Mojang
+</footer>
+
+<script>
+function copiarIP(){
+let ip=document.getElementById("ip").innerText;
+navigator.clipboard.writeText(ip).then(()=>{
+document.getElementById("mensaje").innerText="✅ IP copiada!";
+setTimeout(()=>{document.getElementById("mensaje").innerText="";},2000);
+});
+}
+
+function irCompra(producto){
+let urls={
+"VIP":"https://www.tusitio.com/pago/vip",
+"VIP++":"https://www.tusitio.com/pago/vipplus",
+"MVIP++":"https://www.tusitio.com/pago/mvipplus"
+};
+if(urls[producto]){
+window.open(urls[producto],"_blank");
+}else{
+alert("Producto no disponible.");
+}
+}
+
+function mostrarInfo(rango){
+const titulo=document.getElementById("tituloRango");
+const info=document.getElementById("infoRango");
+const imagen=document.getElementById("imagenRango");
+const modal=document.getElementById("modalRango");
+
+if(rango==="VIP"){
+titulo.innerText="Rango VIP";
+imagen.src="https://i.imgur.com/3ZQ3Z6Q.png";
+info.innerHTML=`
+<p><strong>Comandos:</strong> /kit vip, /fly, /heal</p>
+<p><strong>Kit:</strong> Armadura hierro + Espada II</p>
+<p><strong>Beneficios:</strong> Prefijo VIP</p>
+`;
+}
+
+if(rango==="VIP++"){
+titulo.innerText="Rango VIP++";
+imagen.src="https://i.imgur.com/N0bR8xG.png";
+info.innerHTML=`
+<p><strong>Comandos:</strong> /kit vipplus, /fly, /heal, /feed</p>
+<p><strong>Kit:</strong> Armadura Diamante</p>
+<p><strong>Beneficios:</strong> 2 homes extra</p>
+`;
+}
+
+if(rango==="MVIP++"){
+titulo.innerText="Rango MVIP++";
+imagen.src="https://i.imgur.com/pZ6Xz8A.png";
+info.innerHTML=`
+<p><strong>Comandos:</strong> /kit mvip, /repair</p>
+<p><strong>Kit:</strong> Armadura Netherite</p>
+<p><strong>Beneficios:</strong> Zona exclusiva</p>
+`;
+}
+
+modal.style.display="block";
+}
+
+function cerrarModal(){
+document.getElementById("modalRango").style.display="none";
+}
+</script>
+
+</body>
+</html>
